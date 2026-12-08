@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+/*
+ * VASI design tokens — the single place to re-theme the product.
+ * Palette and type follow vasidhermi.com (charcoal, ivory, muted gold, olive;
+ * Marcellus + Jost), tuned for contrast in an everyday work app.
+ * Components use only the semantic utilities generated from these variables.
+ */
+:root {
+  /* Surfaces */
+  --canvas: #f5f2ec;
+  --surface: #ffffff;
+  --surface-muted: #eeeae1;
+  --border: #e7e1d6;
+  --border-strong: #d2c9b9;
+
+  /* Text */
+  --fg: #1b1d1e;
+  --fg-muted: #53544d;
+  --fg-subtle: #6d6b62;
+
+  /* Dark brand chrome */
+  --ink: #14171a;
+  --ink-soft: #24282b;
+  --ink-fg: #f3efe8;
+  --ink-muted: #b4b0a6;
+
+  /* Brand accents */
+  --primary: #3d513f;
+  --primary-hover: #304031;
+  --primary-soft: #e7ece2;
+  --primary-fg: #fbf9f4;
+  --accent: #b99d75;
+  --accent-strong: #7a6038;
+  --accent-soft: #f2eadb;
+
+  /* States */
+  --success: #2c6a47;
+  --success-soft: #e2efe5;
+  --warning: #855608;
+  --warning-soft: #f8ecce;
+  --danger: #a63d29;
+  --danger-soft: #f8e3dd;
+  --info: #1d626d;
+  --info-soft: #ddeef0;
+  --neutral-soft: #ece8df;
+
+  --focus: #7a6038;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-fg: var(--ink-fg);
+  --color-ink-muted: var(--ink-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-neutral-soft: var(--neutral-soft);
+
+  /* Font files are loaded in app/layout.tsx */
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-marcellus), Georgia, "Times New Roman", serif;
+}
+
+@theme {
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 22px;
+
+  --shadow-sm: 0 1px 2px rgb(40 32 20 / 0.05), 0 1px 8px rgb(40 32 20 / 0.04);
+  --shadow-md: 0 10px 30px rgb(40 32 20 / 0.1);
+
+  --animate-rise: rise 0.3s ease-out both;
+  --animate-pop: pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}
+
+/* Small tracked label used above headings, as on the hotel's site. */
+@utility eyebrow {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--canvas);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (min-width: 1024px) {
+    body { font-size: 15px; }
+  }
+  h1, h2 { text-wrap: balance; }
+  button { cursor: pointer; }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  a, button, label, select, summary, [role="button"], [role="tab"], [role="menuitem"] {
+    touch-action: manipulation;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes drawer-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes drawer-in-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
